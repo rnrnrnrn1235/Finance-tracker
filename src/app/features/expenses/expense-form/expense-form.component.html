@@ -1,0 +1,50 @@
+<div class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center"
+  (click)="close.emit()">
+  <div class="bg-white rounded-2xl p-9 w-[460px] max-w-[95vw]"
+    (click)="$event.stopPropagation()">
+
+    <div class="flex justify-between items-center mb-7">
+      <h2 class="text-xl font-bold">{{ isEdit ? 'Edit Transaction' : 'Add Transaction' }}</h2>
+      <button (click)="close.emit()" class="text-slate-400 text-xl leading-none hover:text-slate-600">✕</button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label class="block text-sm font-medium text-slate-700 mb-1.5">Type</label>
+      <select formControlName="type"
+        class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-blue-600 mb-4">
+        <option value="expense">Expense</option>
+        <option value="income">Income</option>
+        <option value="subscription">Subscription</option>
+      </select>
+
+      <label class="block text-sm font-medium text-slate-700 mb-1.5">Amount</label>
+      <input formControlName="amount" type="number" placeholder="$ 0.00"
+        class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-blue-600 mb-4"/>
+
+      <label class="block text-sm font-medium text-slate-700 mb-1.5">Title</label>
+      <input formControlName="description" type="text" placeholder="Enter description"
+        class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-blue-600 mb-4"/>
+
+      <label class="block text-sm font-medium text-slate-700 mb-1.5">Category</label>
+      <select formControlName="category"
+        class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-blue-600 mb-4">
+        <option>Food</option>
+        <option>Rent</option>
+        <option>Transport</option>
+        <option>Entertainment</option>
+        <option>Salary</option>
+        <option>Netflix</option>
+        <option>Spotify</option>
+      </select>
+
+      <label class="block text-sm font-medium text-slate-700 mb-1.5">Date</label>
+      <input formControlName="date" type="date"
+        class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-blue-600 mb-5"/>
+
+      <button type="submit"
+        class="w-full bg-blue-600 text-white rounded-xl py-3.5 font-semibold text-sm hover:bg-blue-700 transition">
+        {{ isEdit ? 'Save Changes' : 'Save Transaction' }}
+      </button>
+    </form>
+  </div>
+</div>

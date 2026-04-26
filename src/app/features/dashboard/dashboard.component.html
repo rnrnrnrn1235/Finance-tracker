@@ -1,0 +1,49 @@
+<div class="min-h-screen bg-slate-100">
+  <!-- Navbar -->
+  <nav class="bg-white border-b border-slate-200 px-8 h-15 flex items-center justify-between sticky top-0 z-10">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold">F</div>
+      <span class="font-bold text-lg">FinanceHub</span>
+    </div>
+    <div class="text-center">
+      <div class="text-xs text-slate-400 uppercase tracking-widest">Total Balance</div>
+      <div class="text-xl font-bold">\${{ txService.getBalance() | number:'1.2-2' }}</div>
+    </div>
+    <div class="flex items-center gap-3">
+      <button (click)="showModal=true" class="bg-blue-600 text-white rounded-xl px-4 py-2 text-sm font-semibold hover:bg-blue-700 transition">
+        + Add Transaction
+      </button>
+      <div class="w-9 h-9 bg-violet-600 rounded-full flex items-center justify-center text-white text-sm cursor-pointer">JD</div>
+    </div>
+  </nav>
+
+  <div class="p-8">
+    <!-- Summary Cards -->
+    <div class="grid grid-cols-3 gap-4 mb-6">
+      <div class="bg-red-50 rounded-2xl p-6">
+        <div class="text-xs font-semibold uppercase tracking-widest text-slate-400">Total Spent</div>
+        <div class="text-3xl font-bold text-red-500 mt-2">\${{ txService.getTotalExpenses() | number:'1.2-2' }}</div>
+        <div class="text-xs text-slate-400 mt-1">This month</div>
+      </div>
+      <div class="bg-blue-50 rounded-2xl p-6">
+        <div class="text-xs font-semibold uppercase tracking-widest text-slate-400">Monthly Budget</div>
+        <div class="text-3xl font-bold text-blue-600 mt-2">$4,000</div>
+        <div class="text-xs text-slate-400 mt-1">50% used</div>
+      </div>
+      <div class="bg-green-50 rounded-2xl p-6">
+        <div class="text-xs font-semibold uppercase tracking-widest text-slate-400">Total Income</div>
+        <div class="text-3xl font-bold text-green-600 mt-2">\${{ txService.getTotalIncome() | number:'1.2-2' }}</div>
+        <div class="text-xs text-slate-400 mt-1">This month</div>
+      </div>
+    </div>
+
+    <!-- Chart -->
+    <div class="bg-white rounded-2xl p-6 w-96">
+      <div class="font-semibold mb-4">Spending by Category</div>
+      <canvas #donut></canvas>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <app-expense-form *ngIf="showModal" (close)="showModal=false"/>
+</div>

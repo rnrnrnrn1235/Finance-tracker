@@ -1,0 +1,54 @@
+<div class="p-8">
+  <h2 class="text-xl font-bold mb-6">Admin Dashboard</h2>
+
+  <!-- Stats -->
+  <div class="grid grid-cols-4 gap-4 mb-8">
+    <div *ngFor="let stat of [
+      {label:'Total Users', val:'248', trend:'↑ 12 this week'},
+      {label:'Active Users', val:'191', trend:'77% active'},
+      {label:'Transactions', val:'4,821', trend:'↑ 203 this week'},
+      {label:'Total Volume', val:'$1.2M', trend:'↑ 8% vs last month'}
+    ]" class="bg-white rounded-2xl p-5">
+      <div class="text-xs font-semibold uppercase tracking-widest text-slate-400">{{ stat.label }}</div>
+      <div class="text-3xl font-bold my-2">{{ stat.val }}</div>
+      <div class="text-xs text-green-500 font-medium">{{ stat.trend }}</div>
+    </div>
+  </div>
+
+  <!-- User Table -->
+  <h3 class="font-semibold mb-4">User Management</h3>
+  <div class="bg-white rounded-2xl overflow-hidden">
+    <table class="w-full">
+      <thead>
+        <tr class="border-b border-slate-100">
+          <th class="text-left px-5 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wide">User</th>
+          <th class="text-left px-5 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wide">Email</th>
+          <th class="text-left px-5 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wide">Role</th>
+          <th class="text-left px-5 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wide">Status</th>
+          <th class="text-left px-5 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wide">Transactions</th>
+          <th class="text-left px-5 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wide">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users" class="border-b border-slate-50 hover:bg-slate-50">
+          <td class="px-5 py-4 font-medium text-sm">{{ user.name }}</td>
+          <td class="px-5 py-4 text-sm text-slate-500">{{ user.email }}</td>
+          <td class="px-5 py-4">
+            <span class="px-3 py-1 rounded-full text-xs font-medium"
+              [class]="user.role==='admin' ? 'bg-violet-100 text-violet-700' : 'bg-slate-100 text-slate-600'">
+              {{ user.role }}
+            </span>
+          </td>
+          <td class="px-5 py-4 text-sm flex items-center gap-2 mt-3.5">
+            <span class="w-2 h-2 rounded-full inline-block" [class]="user.active ? 'bg-green-500' : 'bg-slate-300'"></span>
+            {{ user.active ? 'Active' : 'Inactive' }}
+          </td>
+          <td class="px-5 py-4 text-sm">{{ user.transactions }}</td>
+          <td class="px-5 py-4">
+            <button (click)="deleteUser(user.email)" class="text-slate-300 hover:text-red-500 transition text-lg">🗑️</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
