@@ -1,0 +1,51 @@
+<nav class="bg-white border-b border-slate-200 px-8 h-16 flex items-center justify-between sticky top-0 z-10">
+
+  <div class="flex items-center gap-3">
+    <div class="w-9 h-9 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">F</div>
+    <span class="font-bold text-lg text-slate-900">FinanceHub</span>
+  </div>
+
+  <div class="flex items-center gap-1">
+    <a routerLink="/dashboard" routerLinkActive="bg-slate-100 text-slate-900 font-semibold"
+      class="px-4 py-2 rounded-lg text-sm text-slate-500 hover:bg-slate-50 transition">
+      My Dashboard
+    </a>
+    <a routerLink="/expenses" routerLinkActive="bg-slate-100 text-slate-900 font-semibold"
+      class="px-4 py-2 rounded-lg text-sm text-slate-500 hover:bg-slate-50 transition">
+      Transactions
+    </a>
+    <ng-container *ngIf="user$ | async as user">
+      <a *ngIf="user.role === 'admin'"
+        routerLink="/admin" routerLinkActive="bg-slate-100 text-slate-900 font-semibold"
+        class="px-4 py-2 rounded-lg text-sm text-slate-500 hover:bg-slate-50 transition">
+        Admin
+      </a>
+    </ng-container>
+  </div>
+
+  <div class="flex items-center gap-4">
+    <div class="text-right hidden md:block">
+      <div class="text-xs text-slate-400 uppercase tracking-widest">Balance</div>
+      <div class="text-base font-bold text-slate-900">${{ balance$ | async | number:'1.2-2' }}</div>
+    </div>
+
+
+
+    <ng-container *ngIf="user$ | async as user">
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-semibold"
+          [class]="user.role === 'admin' ? 'bg-violet-600' : 'bg-blue-500'">
+          {{ user.name?.slice(0,2)?.toUpperCase() }}
+        </div>
+        <div class="hidden md:block">
+          <div class="text-xs font-medium text-slate-700 leading-tight">{{ user.name }}</div>
+          <div class="text-xs text-slate-400 leading-tight capitalize">{{ user.role }}</div>
+        </div>
+        <button (click)="logout()"
+          class="ml-1 text-xs text-slate-400 hover:text-red-500 transition font-medium px-2 py-1 rounded-lg hover:bg-red-50">
+          Logout
+        </button>
+      </div>
+    </ng-container>
+  </div>
+</nav>

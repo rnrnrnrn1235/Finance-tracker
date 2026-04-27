@@ -16,18 +16,22 @@ export class RegisterComponent {
   private auth = inject(AuthService);
   private router = inject(Router);
 
+  error = '';
+  success = false;
+
   form = this.fb.group({
-    name: ['', Validators.required],
+    name: ['', [Validators.required, Validators.minLength(2)]],
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required, Validators.minLength(6)]]
   });
 
   submit() {
     if (this.form.invalid) return;
-    const { email, password } = this.form.value;
-    const success = this.auth.register(email!, password!);
-    if (success) this.router.navigate(['/dashboard']);
+
+    const { name, email, password } = this.form.value;
+    const success = this.auth.register(name!, email!, password!);
+
+    if (success) this.success = true;
     else this.error = 'Email already registered';
   }
-  error = '';
 }

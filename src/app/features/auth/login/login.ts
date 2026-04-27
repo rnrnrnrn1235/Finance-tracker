@@ -15,6 +15,8 @@ export class LoginComponent {
   private fb = inject(FormBuilder);
   private auth = inject(AuthService);
   private router = inject(Router);
+  pending = false;
+  error = '';
 
   form = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
@@ -23,10 +25,13 @@ export class LoginComponent {
 
   submit() {
     if (this.form.invalid) return;
+    this.pending = false;
+    this.error = '';
+
     const { email, password } = this.form.value;
-    const success = this.auth.login(email!, password!);
-    if (success) this.router.navigate(['/dashboard']);
-    else this.error = 'Invalid email or password';
+    const result = this.auth.login(email!, password!);
+    if (result == 'ok') this.router.navigate(['/dashboard']);
+    if (result === 'invalid') this.error = 'Invalid email or password';
+    if (result === 'pending') this.pending = true;
   }
-  error = '';
 }

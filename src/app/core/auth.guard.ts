@@ -7,9 +7,8 @@ export class AuthGuard implements CanActivate {
   constructor(private auth: AuthService, private router: Router) {}
 
   canActivate(): boolean {
-    if (this.auth.currentUser.getValue()) {
-      return true;
-    }
+   const user = this.auth.currentUser.getValue();
+    if (user && user.status === 'approved') return true;
     this.router.navigate(['/login']);
     return false;
   }

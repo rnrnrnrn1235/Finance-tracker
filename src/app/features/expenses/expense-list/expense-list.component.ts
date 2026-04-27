@@ -4,11 +4,12 @@ import { ReactiveFormsModule, FormControl } from '@angular/forms';
 import { TransactionService, Transaction } from '../../../core/transaction.service';
 import { ExpenseFormComponent } from '../expense-form/expense-form.component';
 import { combineLatest, map, startWith } from 'rxjs';
+import { NavbarComponent } from '../../../../shared/navbar.component';
 
 @Component({
   selector: 'app-expense-list',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, ExpenseFormComponent],
+  imports: [CommonModule, ReactiveFormsModule, ExpenseFormComponent,  NavbarComponent],
   templateUrl: './expense-list.component.html'
 })
 export class ExpenseListComponent {
